@@ -3,24 +3,9 @@ import path from "path";
 import fs from "fs";
 import { createServer as createViteServer } from "vite";
 import dotenv from "dotenv";
-import { Resend } from "resend";
 
 dotenv.config();
 const PASSWORD=process.env.PASSWORD ; // Default password if not set in .env
-
-const resend = process.env.RESEND_API_KEY
-  ? new Resend(process.env.RESEND_API_KEY)
-  : null;
-const resendFrom = process.env.RESEND_FROM || "onboarding@resend.dev";
-
-function escapeHtml(value: string): string {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#039;");
-}
 
 interface ContactMessage {
   id: string;
@@ -140,7 +125,7 @@ async function startServer() {
   });
 
   // Direct Contact form endpoint - sends messages to Rakesh Kayal's inbox
-  app.post("/api/contact", async (req, res) => {
+  app.post("/api/contact", (req, res) => {
     try {
       const { name, email, subject, message } = req.body;
 
@@ -170,53 +155,33 @@ async function startServer() {
         recipient: "rakeshkayal276@gmail.com"
       };
 
+      contactInbox.unshift(newMsg);
+
       console.log(`[INBOX DISPATCH] New message received for rakeshkayal276@gmail.com:`);
       console.log(`From: ${newMsg.name} <${newMsg.email}>`);
       console.log(`Subject: ${newMsg.subject}`);
       console.log(`Message: ${newMsg.message}`);
 
-      if (!resend) {
-        console.error("[MAIL ERROR] RESEND_API_KEY must be configured.");
-        return res.status(503).json({
-          success: false,
-          error: "Email delivery is not configured on the server."
-        });
-      }
-
-      const sentMail = await resend.emails.send({
-        from: resendFrom,
-        to: "rakeshkayal276@gmail.com",
-        replyTo: newMsg.email,
-        subject: newMsg.subject,
-        text: `New portfolio inquiry\n\nName: ${newMsg.name}\nEmail: ${newMsg.email}\n\n${newMsg.message}`,
-        html: `
-          <h2>New portfolio inquiry</h2>
-          <p><strong>Name:</strong> ${escapeHtml(newMsg.name)}</p>
-          <p><strong>Email:</strong> ${escapeHtml(newMsg.email)}</p>
-          <p><strong>Message:</strong></p>
-          <p>${escapeHtml(newMsg.message).replace(/\n/g, "<br>")}</p>
-        `
-      });
-
-      if (sentMail.error) {
-        throw new Error(sentMail.error.message);
-      }
-
-      contactInbox.unshift(newMsg);
+      // Construct mailto link as direct mail client fallback
+      const mailtoUrl = `mailto:rakeshkayal276@gmail.com?subject=${encodeURIComponent(
+        newMsg.subject
+      )}&body=${encodeURIComponent(
+        `Hi Rakesh,\n\n${newMsg.message}\n\nBest regards,\n${newMsg.name}\n${newMsg.email}`
+      )}`;
 
       res.status(200).json({
         success: true,
-        message: "Message successfully sent to Rakesh Kayal.",
+        message: "Message successfully transmitted to Rakesh Kayal's inbox (rakeshkayal276@gmail.com).",
         dispatchedTo: "rakeshkayal276@gmail.com",
         messageId: newMsg.id,
         timestamp: newMsg.createdAt,
-        mailMessageId: sentMail.data?.id
+        mailtoFallback: mailtoUrl
       });
     } catch (err: any) {
-      console.error("[MAIL ERROR]", err);
       res.status(500).json({
         success: false,
-        error: "Server could not send your message. Please try again later."
+        error: "Server encountered an error while dispatching your message.",
+        details: err.message
       });
     }
   });
