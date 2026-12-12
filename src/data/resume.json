@@ -1,6 +1,6 @@
 {
   "name": "Rakesh Kayal",
-  "title": "Backend Software Engineer",
+  "title": "Java Backend Software Engineer",
   "status": "Available for Hire • Open to Work",
   "phone": "+91-8768799345",
   "email": "rakeshkayal276@gmail.com",
@@ -8,57 +8,64 @@
   "socials": {
     "linkedin": "https://linkedin.com/in/rakesh-kayal",
     "github": "https://github.com/RakeshKayal",
-    "leetcode": "https://leetcode.com/u/RAKESH_kayal09"
+    "leetcode": "https://leetcode.com/u/RAKESH-Kayal"
   },
-  "summary": "Backend Software Engineer with hands-on experience in Java, Spring Boot, and FastAPI, developing high-throughput REST APIs, JWT/OAuth2 security, and high-concurrency WebSocket architectures benchmarked to 10,000 concurrent threads and 630+ req/sec with 0% error. 500+ LeetCode problems solved.",
+  "summary": "Java Backend Engineer specializing in Spring Boot, Spring Security, and JPA/Hibernate, with internship and full-time engineering experience. Built a Spring Boot WebSocket messaging backend load-tested at 630+ req/sec and a Java IPv4/IPv6 routing library benchmarked at 4,767x faster than a linear scan at 100,000 routes. Solved 500+ LeetCode problems. CGPA: 8.7/10.",
   "experience": [
     {
-      "company": "T-Web Exponent Services Pvt. Ltd",
+      "company": "T-Web Exponent Services Pvt. Ltd.",
       "subName": "Techno Exponent",
       "role": "Junior Software Engineer",
       "duration": "Aug 2026 – Present",
       "location": "Kolkata, India",
       "bullets": [
-        "Build and maintain backend services using FastAPI, developing async, high-throughput REST endpoints consumed by internal and client-facing applications.",
-        "Integrate MySQL-backed data models with SQLAlchemy/Pydantic schemas, improving query efficiency and data validation."
+        "Built a RAG pipeline using Python and FastAPI, implementing PDF parsing, chunking, 768-dimensional Gemini embeddings, pgvector storage, and top-10 semantic retrieval with authenticated document access.",
+        "Developed a two-party video meeting platform using LiveKit (WebRTC), FastAPI, WebSocket chat, and email OTP verification, deployed on Vercel, Render, and Neon PostgreSQL.",
+        "Implemented a Stripe test-mode token wallet with signature-verified webhooks and automated billing at 5 tokens per minute during active two-party meetings.",
+        "Integrated Gemini-powered post-call recaps, live captions using the Web Speech API, and Swagger documentation for approximately 50–70 REST endpoints."
       ],
       "tags": [
-        "FastAPI",
         "Python",
-        "MySQL",
-        "SQLAlchemy",
-        "Pydantic",
-        "REST APIs"
+        "FastAPI",
+        "PostgreSQL",
+        "pgvector",
+        "Gemini API",
+        "WebSocket",
+        "LiveKit",
+        "WebRTC",
+        "Stripe",
+        "Swagger"
       ]
     },
     {
       "company": "TechnoExponent",
-      "subName": "Euphoria genX",
+      "subName": "Euphoria GenX",
       "role": "Cloud Computing Intern – AWS",
       "duration": "Jan 2026 – May 2026",
       "location": "Kolkata, India",
       "bullets": [
-        "Provisioned and configured an AWS EC2 instance via PuTTY to deploy a POS System application as part of a Cloud Computing internship.",
-        "Created a custom Git workflow to streamline version control and deployment, then managed instance lifecycle to optimize cost."
+        "Deployed a POS application on an Ubuntu AWS EC2 instance.",
+        "Built a Git-based deployment workflow that automatically deploys application updates to the server on every GitHub push."
       ],
       "tags": [
         "AWS EC2",
         "IAM",
-        "PuTTY",
-        "Git",
+        "Ubuntu",
         "Linux",
-        "Cloud Computing"
+        "Git",
+        "GitHub",
+        "CI/CD"
       ]
     },
     {
       "company": "AI-LAB",
       "subName": "Enterprise Intelligence",
       "role": "Back-End Engineering Intern",
-      "duration": "June 2025 – July 2025",
+      "duration": "Jun 2025 – Jul 2025",
       "location": "Remote / Hybrid",
       "bullets": [
-        "Developed RESTful APIs handling concurrent requests and optimized JPA queries, improving average API response time.",
-        "Implemented JWT and OAuth2-based authentication, ensuring secure and scalable access control for multiple clients."
+        "Developed Java REST APIs handling concurrent requests and optimized JPA queries to improve API response times.",
+        "Implemented JWT and OAuth2 authentication for access control across multiple clients."
       ],
       "tags": [
         "Java",
@@ -66,25 +73,25 @@
         "Spring Data JPA",
         "JWT",
         "OAuth2",
-        "REST"
+        "REST APIs"
       ]
     },
     {
       "company": "ROOTNIK-LAB",
       "subName": "Cybersecurity Division",
       "role": "Cybersecurity Intern",
-      "duration": "June 2024 – Sept 2024",
+      "duration": "Jun 2024 – Sep 2024",
       "location": "Remote",
       "bullets": [
-        "Performed security analysis on web applications to identify vulnerabilities such as SQL Injection and weak authentication flows.",
-        "Simulated real-world attack scenarios and applied secure coding practices to improve overall system reliability."
+        "Tested web applications for SQL injection vulnerabilities and weak authentication flows.",
+        "Applied secure-coding practices to address identified application security issues."
       ],
       "tags": [
         "Cybersecurity",
         "SQL Injection",
-        "Auth Audit",
+        "Authentication",
         "OWASP",
-        "Pen Testing"
+        "Secure Coding"
       ]
     }
   ],
@@ -104,105 +111,100 @@
         "Spring Data JPA"
       ],
       "githubUrl": "https://github.com/RakeshKayal/Real-Time-communication-system",
-      "summary": "Architected a high-concurrency full-duplex messaging system benchmarked up to 10,000 concurrent threads, 632.9 req/sec, and 2 ms average latency with 0% error across 50,000 committed database messages.",
+      "summary": "Built a full-duplex messaging backend with private and group messaging, benchmarked at 630+ requests/sec with approximately 2 ms average sample time.",
       "highlights": [
-        "Architected a full-duplex messaging backend using Spring Boot, WebSocket, and STOMP, implementing custom principal routing for 1-to-1 chat (O(1)) and topic brokers for group rooms (O(N^2)).",
-        "Stress-tested private message ingestion via non-GUI Apache JMeter, achieving 632.9 req/sec throughput and 2 ms average latency with 0% error across 50,000 database inserts under 10,000 concurrent threads.",
-        "Benchmarked single-room group chat limits, establishing an in-memory broker saturation threshold of ~150 concurrent active chatters (~112k broadcast frames) bounded by local TCP socket buffer capacity."
+        "Built a Spring Boot messaging backend with per-user routing for one-to-one chat and topic brokers for group rooms.",
+        "Secured messaging with a JWT channel interceptor enforcing group-membership and friendship checks before message delivery.",
+        "Load-tested using Apache JMeter on a single machine: 50,000 messages from 10,000 virtual users (approximately 500 concurrent), achieving 630+ requests/sec, approximately 2 ms average sample time, and 0% client-side errors.",
+        "Stress-tested a 150-member group room with approximately 112,000 broadcast frames, identifying in-memory broker burst limitations."
       ],
       "featured": true
     },
     {
-      "id": "upi-offline-mesh",
-      "title": "UPI Offline Mesh Simulator",
-      "category": "Distributed Systems & Cryptography",
+      "id": "ip-lpm-routing",
+      "title": "IP Longest-Prefix-Match Routing Library",
+      "category": "Networking & Data Structures",
       "technologies": [
-        "Spring Boot",
-        "JPA",
-        "Cryptography",
-        "Concurrency",
-        "MySQL"
+        "Java 17",
+        "Maven",
+        "Binary Trie",
+        "IPv4",
+        "IPv6",
+        "JUnit 5",
+        "JMH"
       ],
-      "githubUrl": "https://github.com/RakeshKayal/UPI-Offline-Mesh-Simulator",
-      "summary": "Engineered a fault-tolerant payment simulation framework enabling offline mesh transaction routing with cryptographic replay verification and idempotent settlement guarantees.",
+      "githubUrl": "https://github.com/RakeshKayal/portfolio-rakeshkayal",
+      "summary": "Implemented an IPv4/IPv6 CIDR routing library using a binary trie, benchmarked at 4,767x faster than linear scanning at 100,000 routes.",
       "highlights": [
-        "Developed a Spring Boot-based simulator that models offline payment delivery through mesh-style packet forwarding and deferred transaction settlement.",
-        "Implemented encryption with replay protection to ensure secure and tamper-resistant transaction transmission.",
-        "Built an idempotent transaction processing pipeline using atomic duplication and optimistic locking to prevent duplicate settlement during concurrent packet delivery."
+        "Implemented IPv4/IPv6 CIDR routing tables using a binary trie with lookup bounded by 32 bits for IPv4 and 128 bits for IPv6.",
+        "Benchmarked IPv4 lookup at 145 ns/op versus 690,782 ns/op for linear scanning at 100,000 routes, achieving a 4,767x speedup.",
+        "Measured IPv6 lookup at 334 ns/op and 100,000-prefix table construction at 28.5 ms.",
+        "Verified implementation with 143 JUnit tests, including 31 seeded randomized runs against a linear-scan reference implementation."
       ],
       "featured": true
-    },
-    {
-      "id": "sih-telemedicine",
-      "title": "Telemedicine Care Gateway (SIH 2025)",
-      "category": "Healthcare Microservices Prototype",
-      "technologies": [
-        "Java",
-        "Spring Boot",
-        "REST APIs",
-        "MySQL",
-        "OAuth2"
-      ],
-      "githubUrl": "https://github.com/RakeshKayal/Telemedicine-SHI2025",
-      "summary": "Built an end-to-end telemedicine platform prototype for the Smart India Hackathon (SIH 2025) internal round at The Neotia University.",
-      "highlights": [
-        "Architected patient triage scheduling and appointment queuing services.",
-        "Implemented role-based security access control for patients and doctors using OAuth2 and Spring Security."
-      ],
-      "featured": false
     }
   ],
   "skills": [
     {
-      "category": "Core Languages",
-      "color": "blue",
+      "category": "Programming Languages",
       "skills": [
-        "Java",
+        "Java 17",
         "Python",
         "SQL"
       ]
     },
     {
-      "category": "Frameworks & ORM",
-      "color": "emerald",
+      "category": "Backend Frameworks & ORM",
       "skills": [
         "Spring Boot",
+        "Spring Security",
         "Spring Data JPA",
         "Hibernate",
-        "Spring Security",
-        "FastAPI",
-        "Pydantic",
-        "SQLAlchemy"
+        "FastAPI"
       ]
     },
     {
       "category": "Backend & Protocols",
-      "color": "purple",
       "skills": [
-        "RESTful APIs",
+        "REST APIs",
         "WebSocket",
         "STOMP",
-        "JWT Authentication",
+        "JWT",
         "OAuth2",
-        "Microservices"
+        "WebRTC"
+      ]
+    },
+    {
+      "category": "Databases",
+      "skills": [
+        "MySQL",
+        "PostgreSQL",
+        "pgvector"
+      ]
+    },
+    {
+      "category": "Testing & Performance",
+      "skills": [
+        "JUnit 5",
+        "JMH",
+        "Apache JMeter"
       ]
     },
     {
       "category": "Cloud & Infrastructure",
-      "color": "amber",
       "skills": [
         "AWS EC2",
         "IAM",
-        "PuTTY / SSH",
+        "Ubuntu",
         "Docker",
-        "Linux"
+        "GitHub-based Deployment"
       ]
     }
   ],
   "coreCS": [
     "Data Structures & Algorithms",
-    "Object-Oriented Programming (OOP)",
-    "Database Management Systems (DBMS)",
+    "Object-Oriented Programming",
+    "Database Management Systems",
     "Operating Systems",
     "Computer Networks",
     "Cybersecurity Principles"
@@ -212,15 +214,17 @@
     "GitHub",
     "Maven",
     "Postman",
-    "Docker",
-    "Apache JMeter",
+    "Swagger",
+    "IntelliJ IDEA",
     "VS Code",
-    "IntelliJ IDEA"
+    "Apache JMeter",
+    "JUnit 5",
+    "JMH"
   ],
   "education": {
     "institution": "The Neotia University",
     "degree": "B.Tech in Computer Science and Engineering",
-    "specialization": "Specialization in Cyber Security",
+    "specialization": "Cyber Security",
     "duration": "2022 – 2026",
     "grade": "CGPA: 8.7 / 10",
     "location": "West Bengal, India"
@@ -237,19 +241,25 @@
       "issuer": "Oracle",
       "year": "2025",
       "credentialUrl": "https://drive.google.com/drive/u/2/folders/1WaZc6DHq89soJx3Y4nSty7mcWOHvoIf_"
-    },
-    {
-      "title": "Smart India Hackathon (SIH 2025) Participant",
-      "issuer": "Internal Round • The Neotia University",
-      "year": "2025",
-      "credentialUrl": "https://drive.google.com/drive/u/2/folders/1kXgkpLSZ479lH-Rljk59JeF-MJezQ9E3"
     }
+  ],
+  "achievements": [
+    "500+ LeetCode problems solved",
+    "LeetCode rating: 1662",
+    "Codeforces rating: 1223",
+    "Smart India Hackathon 2025 – Internal Round Participant"
   ],
   "stats": {
     "leetcodeSolved": "500+",
-    "concurrentUsersTested": "10,000+",
-    "throughputTested": "632.9 req/s",
-    "messagesPersisted": "55,010+",
+    "websocketThroughput": "632.9 req/sec",
+    "websocketAverageSampleTime": "2 ms",
+    "virtualUsersTested": "10,000",
+    "approxConcurrentUsers": "500",
+    "routingSpeedup": "4,767x",
+    "ipv4Lookup": "145 ns/op",
+    "ipv6Lookup": "334 ns/op",
+    "routingTableSize": "100,000 routes",
+    "junitTests": "143",
     "cgpa": "8.7 / 10"
   }
 }
